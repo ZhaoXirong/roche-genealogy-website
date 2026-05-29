@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山西晋中市榆次区罗氏宗亲会</title>
+    <style>
+        :root {
+            --primary: #8b1a1a;
+            --primary-dark: #5c1010;
+            --secondary: #d4a574;
+            --accent: #b8860b;
+            --bg-light: #faf8f5;
+            --bg-gradient: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 100%);
+            --text-dark: #3d2914;
+            --text-light: #666;
+            --shadow: 0 4px 15px rgba(139, 26, 26, 0.2);
+            --shadow-hover: 0 8px 25px rgba(139, 26, 26, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #8b1a1a 0%, #b22222 100%);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8b1a1a 0%, #b22222 100%);
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px 60px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: #fff;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .section p {
+            line-height: 1.9;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-date {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .news-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .news-summary {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                padding: 20px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .news-item {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-logo">🏠 罗氏宗亲会</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">🏠 宗亲会</a></li>
+                <li><a href="family.html">📜 家谱查询</a></li>
+                <li><a href="contact.html">📞 联系我们</a></li>
+            </ul>
+            <button class="mobile-menu-btn"
+                onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+        </div>
+    </nav>
+
+    <header>
+        <h1>山西晋中市榆次区罗氏宗亲会</h1>
+        <p>传承家族文化 · 弘扬祖德精神 · 凝聚宗亲情谊</p>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>宗亲会简介</h2>
+            <p>山西晋中市榆次区罗氏宗亲会是由榆次及周边地区罗氏族人自发组成的民间团体，成立于2018年，现有在册会员300余人。</p>
+            <p>我们的宗旨是：寻根溯源，整理族谱；传承家风，弘扬美德；互帮互助，共谋发展；服务宗亲，回馈社会。</p>
+            <p>榆次罗氏源自江西豫章罗氏，明朝初年迁至山西，历经六百余年传承，已发展至第二十六世。我们希望通过宗亲会这一平台，联络各地宗亲，传承家族优良传统，为罗氏家族的发展贡献力量。</p>
+        </section>
+
+        <section class="section">
+            <h2>最新动态</h2>
+            <ul class="news-list">
+                <li class="news-item">
+                    <span class="news-date">2024-01-15</span>
+                    <div>
+                        <div class="news-title">2024年新春团拜会圆满举行</div>
+                        <div class="news-summary">我会于1月15日在榆次老城举行了2024年新春团拜会，来自各地的罗氏宗亲欢聚一堂，共叙亲情。</div>
+                    </div>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2023-12-20</span>
+                    <div>
+                        <div class="news-title">族谱续修工作取得新进展</div>
+                        <div class="news-summary">经过一年多的努力，族谱续修工作已完成80%，预计2024年上半年可正式出版。</div>
+                    </div>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2023-10-01</span>
+                    <div>
+                        <div class="news-title">国庆祭祖大典隆重举行</div>
+                        <div class="news-summary">10月1日，我会组织宗亲前往罗家祖坟举行盛大祭祖仪式，缅怀先祖，传承家风。</div>
+                    </div>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2023-08-15</span>
+                    <div>
+                        <div class="news-title">资助贫困学子活动启动</div>
+                        <div class="news-summary">我会设立的"罗氏助学基金"正式启动，首批资助10名家庭困难的罗氏学子。</div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>山西晋中市榆次区罗氏宗亲会 · 传承家族文化 · 弘扬祖德精神</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">© 2024 版权所有</p>
+    </footer>
+</body>
+
+</html>

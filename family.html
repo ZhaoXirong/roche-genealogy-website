@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家谱查询 - 罗氏宗亲会</title>
+    <style>
+        :root {
+            --primary: #8b1a1a;
+            --primary-dark: #5c1010;
+            --secondary: #d4a574;
+            --accent: #b8860b;
+            --bg-light: #faf8f5;
+            --bg-gradient: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 100%);
+            --text-dark: #3d2914;
+            --text-light: #666;
+            --shadow: 0 4px 15px rgba(139, 26, 26, 0.2);
+            --shadow-hover: 0 8px 25px rgba(139, 26, 26, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #8b1a1a 0%, #b22222 100%);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo { font-size: 1.5em; font-weight: bold; color: #fff; }
+
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.2); color: #fff; }
+
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5em; color: #fff; cursor: pointer; }
+
+        header {
+            background: linear-gradient(135deg, #8b1a1a 0%, #b22222 100%);
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px 60px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        header h1 { font-size: 2.5em; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1.1em; opacity: 0.9; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        .section {
+            background: #fff;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .search-box input, .search-box select {
+            padding: 15px 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            font-size: 16px;
+            background: var(--bg-light);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box button {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        .search-results { margin-top: 20px; }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover { transform: translateX(5px); box-shadow: var(--shadow); }
+
+        .result-name { font-weight: bold; font-size: 1.1em; color: var(--primary); }
+        .result-info { color: var(--text-light); margin-top: 5px; font-size: 0.9em; }
+
+        .generation-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .generation-table th, .generation-table td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .generation-table th { background: var(--primary); color: #fff; font-weight: 500; }
+        .generation-table th:first-child { border-radius: 10px 0 0 0; }
+        .generation-table th:last-child { border-radius: 0 10px 0 0; }
+        .generation-table tr:hover { background: var(--bg-light); }
+
+        .tree-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+
+        .tree-controls button {
+            padding: 10px 20px;
+            background: var(--bg-light);
+            border: 2px solid var(--secondary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .tree-controls button:hover, .tree-controls button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .tree-wrapper {
+            overflow: hidden;
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            background: linear-gradient(135deg, #fefefe 0%, #f9f5f0 100%);
+            min-height: 400px;
+            cursor: grab;
+        }
+
+        .tree-wrapper:active { cursor: grabbing; }
+
+        .tree-container { padding: 40px; transition: transform 0.1s ease; }
+
+        .tree-node { display: flex; flex-direction: column; align-items: center; position: relative; }
+
+        .node-content { cursor: pointer; transition: all 0.3s ease; }
+        .node-content:hover .member-card { transform: translateY(-3px) scale(1.02); box-shadow: var(--shadow-hover); }
+
+        .member-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #b22222 100%);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 90px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .member-card.root { background: linear-gradient(135deg, #5c1010 0%, var(--primary) 100%); padding: 18px 35px; }
+        .member-card.has-children::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid var(--primary);
+        }
+
+        .member-card .name { font-weight: bold; font-size: 1em; white-space: nowrap; }
+        .member-card .generation { font-size: 0.75em; opacity: 0.85; margin-top: 3px; }
+        .member-card .spouse { font-size: 0.7em; opacity: 0.8; margin-top: 2px; }
+
+        .expand-btn {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--bg-light);
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--primary);
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+
+        .expand-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .connector-v { width: 2px; height: 20px; background: var(--secondary); }
+
+        .children-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .children-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 80px);
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .branch { display: flex; flex-direction: column; align-items: center; }
+        .branch::before { content: ''; width: 2px; height: 20px; background: var(--secondary); }
+
+        .zoom-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .zoom-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .zoom-btn:hover { transform: scale(1.1); }
+
+        .tree-info { text-align: center; padding: 10px; background: var(--bg-light); border-radius: 10px; margin-bottom: 15px; color: var(--text-light); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #fff;
+            margin: 8% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: modalSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        @keyframes modalSlideIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #b22222 100%);
+            color: #fff;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 { color: #fff; margin: 0; font-size: 1.3em; }
+
+        .modal-close {
+            color: rgba(255,255,255,0.8);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover { color: #fff; background: rgba(255,255,255,0.2); }
+
+        .modal-body { padding: 25px 30px; max-height: 60vh; overflow-y: auto; }
+
+        .modal h4 { color: var(--primary); margin-bottom: 15px; font-size: 1.1em; padding-bottom: 8px; border-bottom: 2px solid var(--secondary); }
+
+        footer {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 20px; }
+            .nav-links.open { display: flex; }
+            .mobile-menu-btn { display: block; }
+            header h1 { font-size: 1.8em; }
+            .search-box { flex-direction: column; }
+            .tree-wrapper { min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-logo">📜 家谱查询</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">🏠 宗亲会</a></li>
+                <li><a href="family.html" class="active">📜 家谱查询</a></li>
+                <li><a href="contact.html">📞 联系我们</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+        </div>
+    </nav>
+
+    <header>
+        <h1>📜 家谱查询</h1>
+        <p>寻根溯源 · 传承家风 · 凝聚宗情</p>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>家族成员查询</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="输入姓名查询家族成员...">
+                <select id="generationFilter">
+                    <option value="">全部辈分</option>
+                    <option value="1">第1世</option>
+                    <option value="2">第2世</option>
+                    <option value="3">第3世</option>
+                    <option value="4">第4世</option>
+                    <option value="5">第5世</option>
+                    <option value="6">第6世</option>
+                    <option value="7">第7世</option>
+                    <option value="8">第8世</option>
+                </select>
+                <button onclick="searchMember()">🔍 搜索</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </section>
+
+        <section class="section">
+            <h2>辈分对照表</h2>
+            <table class="generation-table">
+                <thead>
+                    <tr>
+                        <th>辈分</th>
+                        <th>字派</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>第1世</td><td>公</td><td>始祖</td></tr>
+                    <tr><td>第2世</td><td>大、二</td><td>兄弟排行</td></tr>
+                    <tr><td>第3世</td><td>仁、智、厚</td><td>德行寓意</td></tr>
+                    <tr><td>第4世</td><td>义、礼、信、福、禄、寿</td><td>五常与福禄寿</td></tr>
+                    <tr><td>第5世</td><td>康、宁、泰、平、安、顺、昌、兴</td><td>吉祥寓意</td></tr>
+                    <tr><td>第6世</td><td>建、志、文、鹏、宏、卫</td><td>现代字辈</td></tr>
+                    <tr><td>第7世</td><td>小</td><td>统一字辈</td></tr>
+                    <tr><td>第8-12世</td><td>承、先、启、后、继</td><td>传承字辈</td></tr>
+                    <tr><td>第13-17世</td><td>忠、孝、廉、节、义</td><td>品德字辈</td></tr>
+                    <tr><td>第18-22世</td><td>德、才、兼、备、明</td><td>才德字辈</td></tr>
+                    <tr><td>第23-26世</td><td>光、宗、耀、祖</td><td>光大祖业</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>家谱谱系图</h2>
+            <div class="tree-info"><span id="treeInfo">共加载中...</span></div>
+            <div class="tree-controls">
+                <button onclick="showFullTree()" id="btnFullTree" class="active">🪢 全族谱</button>
+                <button onclick="expandAll()" id="btnExpand">📖 展开全部</button>
+                <button onclick="collapseAll()" id="btnCollapse">📕 收起全部</button>
+                <button onclick="showModal()">❓ 图例</button>
+            </div>
+            <div class="tree-wrapper" id="treeWrapper">
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomIn()">+</button>
+                    <button class="zoom-btn" onclick="zoomOut()">−</button>
+                    <button class="zoom-btn" onclick="resetZoom()">↺</button>
+                </div>
+                <div class="tree-container" id="treeContainer">
+                    <div id="familyTree"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="legendModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📖 家谱图例说明</h3>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h4>颜色说明</h4>
+                <p><strong>红色框</strong>：罗氏男性成员</p>
+                <p><strong>深红色框</strong>：始祖</p>
+                <h4>操作说明</h4>
+                <p><strong>点击卡片</strong>：查看成员详情</p>
+                <p><strong>点击 +/−</strong>：展开/收起子辈</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="memberDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3 id="memberDetailTitle">👤 成员详情</h3>
+                <span class="modal-close" onclick="closeMemberDetail()">&times;</span>
+            </div>
+            <div class="modal-body" id="memberDetailContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>山西晋中市榆次区罗氏宗亲会 · 传承家族文化 · 弘扬祖德精神</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">© 2024 版权所有</p>
+    </footer>
+
+    <script>
+        let familyData = null;
+        let expandedNodes = new Set();
+        let currentBranch = null;
+        let currentZoom = 1;
+        let isDragging = false;
+        let startX, startY, translateX = 0, translateY = 0;
+
+        async function loadFamilyData() {
+            try {
+                const response = await fetch('family_data.json');
+                familyData = await response.json();
+                document.getElementById('treeInfo').textContent = `共 ${familyData.members.length} 位成员，${familyData.currentGeneration} 世代`;
+                expandAll();
+            } catch (error) { console.error('加载家谱数据失败:', error); }
+        }
+
+        function getMemberById(id) { return familyData.members.find(m => m.id === id); }
+        function getRootMember() { return familyData.members.find(m => m.generation === 1); }
+
+        function renderTree() {
+            const treeContainer = document.getElementById('familyTree');
+            if (currentBranch !== null) {
+                const member = getMemberById(currentBranch);
+                if (member) treeContainer.innerHTML = buildVerticalTree(member);
+            } else {
+                const root = getRootMember();
+                treeContainer.innerHTML = buildVerticalTree(root);
+            }
+        }
+
+        function buildVerticalTree(member) {
+            const hasChildren = member.children && member.children.length > 0;
+            const isExpanded = expandedNodes.has(member.id);
+            let html = '<div class="tree-node">';
+            let cardClass = 'member-card';
+            if (member.generation === 1) cardClass += ' root';
+            if (hasChildren) cardClass += ' has-children';
+            html += `<div class="node-content" onclick="showMemberDetail(${member.id})">`;
+            html += `<div class="${cardClass}">`;
+            html += `<span class="name">${member.name}</span>`;
+            html += `<span class="generation">第${member.generation}世</span>`;
+            if (member.spouse) html += `<span class="spouse">配 ${member.spouse}</span>`;
+            html += '</div></div>';
+            if (hasChildren) {
+                const expandIcon = isExpanded ? '−' : '+';
+                html += `<div class="expand-btn" onclick="event.stopPropagation(); toggleNode(${member.id})">${expandIcon}</div>`;
+            }
+            if (hasChildren && isExpanded) {
+                html += '<div class="connector-v"></div>';
+                html += '<div class="children-wrapper" style="animation: fadeInDown 0.3s ease;">';
+                member.children.forEach(childId => {
+                    const child = getMemberById(childId);
+                    if (child) {
+                        html += '<div class="branch"><div class="connector-v"></div>';
+                        html += buildVerticalTree(child);
+                        html += '</div>';
+                    }
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function toggleNode(memberId) {
+            if (expandedNodes.has(memberId)) expandedNodes.delete(memberId);
+            else expandedNodes.add(memberId);
+            renderTree();
+        }
+
+        function expandAll() {
+            currentBranch = null;
+            updateBranchButton();
+            familyData.members.forEach(member => {
+                if (member.children && member.children.length > 0) expandedNodes.add(member.id);
+            });
+            renderTree();
+        }
+
+        function collapseAll() { expandedNodes.clear(); renderTree(); }
+
+        function showFullTree() { currentBranch = null; updateBranchButton(); expandAll(); }
+
+        function showBranchTree(memberId) {
+            currentBranch = memberId;
+            expandedNodes.clear();
+            expandAncestors(memberId);
+            expandedNodes.add(memberId);
+            function expandAncestors(id) {
+                for (const m of familyData.members) {
+                    if (m.children && m.children.includes(id)) {
+                        expandedNodes.add(m.id);
+                        expandAncestors(m.id);
+                        break;
+                    }
+                }
+            }
+            updateBranchButton();
+            renderTree();
+        }
+
+        function updateBranchButton() {
+            const btn = document.getElementById('btnFullTree');
+            if (currentBranch !== null) {
+                const member = getMemberById(currentBranch);
+                btn.classList.remove('active');
+                btn.textContent = `📍 ${member ? member.name : '返回全族'}`;
+            } else {
+                btn.classList.add('active');
+                btn.textContent = '🪢 全族谱';
+            }
+        }
+
+        function zoomIn() { currentZoom = Math.min(currentZoom + 0.2, 2); applyZoom(); }
+        function zoomOut() { currentZoom = Math.max(currentZoom - 0.2, 0.4); applyZoom(); }
+        function resetZoom() { currentZoom = 1; translateX = 0; translateY = 0; applyZoom(); }
+        function applyZoom() { document.getElementById('treeContainer').style.transform = `scale(${currentZoom}) translate(${translateX}px, ${translateY}px)`; }
+
+        function initDrag() {
+            const wrapper = document.getElementById('treeWrapper');
+            wrapper.addEventListener('mousedown', startDrag);
+            wrapper.addEventListener('mousemove', drag);
+            wrapper.addEventListener('mouseup', endDrag);
+            wrapper.addEventListener('mouseleave', endDrag);
+        }
+
+        function startDrag(e) { isDragging = true; startX = e.clientX - translateX; startY = e.clientY - translateY; }
+        function drag(e) { if (!isDragging) return; e.preventDefault(); translateX = e.clientX - startX; translateY = e.clientY - startY; applyZoom(); }
+        function endDrag() { isDragging = false; }
+
+        function searchMember() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const generationFilter = document.getElementById('generationFilter').value;
+            const resultsContainer = document.getElementById('searchResults');
+            let results = familyData.members;
+            if (generationFilter) results = results.filter(m => m.generation === parseInt(generationFilter));
+            if (searchTerm) results = results.filter(m => m.name.includes(searchTerm) || (m.title && m.title.includes(searchTerm)));
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p style="color: var(--primary);">未找到匹配的家族成员</p>';
+            } else {
+                let html = `<p style="color: var(--text-light); margin-bottom: 15px;">找到 ${results.length} 位成员</p>`;
+                results.forEach(member => {
+                    html += `<div class="result-item">
+                        <div>
+                            <div class="result-name">${member.name}${member.title ? ' (' + member.title + ')' : ''}</div>
+                            <div class="result-info">第${member.generation}世 ${member.spouse ? '配 ' + member.spouse : ''}</div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button style="padding:8px 15px;background: var(--secondary);color: var(--text-dark);border:none;border-radius:25px;cursor:pointer;font-weight:500;" onclick="showMemberDetail(${member.id})">📋 详情</button>
+                            <button style="padding:8px 15px;background: var(--primary);color:#fff;border:none;border-radius:25px;cursor:pointer;" onclick="focusMember(${member.id})">📍 定位</button>
+                        </div>
+                    </div>`;
+                });
+                resultsContainer.innerHTML = html;
+            }
+        }
+
+        function showMemberDetail(memberId) {
+            const member = getMemberById(memberId);
+            if (!member) return;
+            document.getElementById('memberDetailTitle').textContent = `${member.name} - 第${member.generation}世`;
+            const ancestors = getAncestors(memberId);
+            const descendants = getDescendants(memberId);
+            const siblings = getSiblings(memberId);
+            const childrenCount = member.children ? member.children.length : 0;
+            let html = `
+                <div style="margin-bottom: 25px;">
+                    <h4>📌 基本信息</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; background: var(--bg-light); padding: 20px; border-radius: 10px;">
+                        <div><strong>姓名：</strong>${member.name}</div>
+                        <div><strong>辈分：</strong>第${member.generation}世</div>
+                        <div><strong>配偶：</strong>${member.spouse || '无'}</div>
+                        <div><strong>子女：</strong>${childrenCount}人</div>
+                        <div><strong>职务：</strong>${member.title || '无'}</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4>⬆️ 祖先脉络</h4>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 10px;">
+                        ${ancestors.length > 0 ? ancestors.map((a, i) => `<span style="display: inline-block; padding: 5px 12px; background: var(--primary); color: #fff; border-radius: 5px; margin: 3px;">${a.name}</span> ${i < ancestors.length - 1 ? '→ ' : ''}`).join('') : '<span style="color: var(--text-light);">无祖先记录（始祖）</span>'}
+                    </div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4>⬇️ 后代脉络</h4>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 10px; max-height: 200px; overflow-y: auto;">
+                        ${descendants.length > 0 ? descendants.map(d => `<span style="display: inline-block; padding: 5px 12px; background: #e8dcc8; color: var(--text-dark); border-radius: 5px; margin: 3px; cursor: pointer;" onclick="showMemberDetail(${d.id})">${d.name}(${d.generation}世)</span>`).join('') : '<span style="color: var(--text-light);">无后代记录</span>'}
+                    </div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <h4>👥 兄弟姐妹</h4>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 10px;">
+                        ${siblings.length > 0 ? siblings.map(s => `<span style="display: inline-block; padding: 5px 12px; background: var(--secondary); color: var(--text-dark); border-radius: 5px; margin: 3px; cursor: pointer;" onclick="showMemberDetail(${s.id})">${s.name}</span>`).join('') : '<span style="color: var(--text-light);">无兄弟姐妹记录</span>'}
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <button onclick="showBranchTree(${member.id}); closeMemberDetail();" style="padding: 12px 30px; background: var(--primary); color: #fff; border: none; border-radius: 25px; cursor: pointer; font-size: 1em;">🪢 查看${member.name}一支</button>
+                </div>`;
+            document.getElementById('memberDetailContent').innerHTML = html;
+            document.getElementById('memberDetailModal').style.display = 'block';
+        }
+
+        function closeMemberDetail() { document.getElementById('memberDetailModal').style.display = 'none'; }
+
+        function getAncestors(memberId) {
+            const ancestors = [];
+            function findParent(id) {
+                for (const m of familyData.members) {
+                    if (m.children && m.children.includes(id)) { ancestors.unshift(m); findParent(m.id); break; }
+                }
+            }
+            findParent(memberId);
+            return ancestors;
+        }
+
+        function getDescendants(memberId) {
+            const descendants = [];
+            function collectChildren(id) {
+                const member = getMemberById(id);
+                if (member && member.children) {
+                    member.children.forEach(childId => {
+                        const child = getMemberById(childId);
+                        if (child) { descendants.push(child); collectChildren(childId); }
+                    });
+                }
+            }
+            collectChildren(memberId);
+            return descendants;
+        }
+
+        function getSiblings(memberId) {
+            const siblings = [];
+            for (const m of familyData.members) {
+                if (m.children && m.children.includes(memberId)) {
+                    m.children.forEach(childId => {
+                        if (childId !== memberId) {
+                            const sibling = getMemberById(childId);
+                            if (sibling) siblings.push(sibling);
+                        }
+                    });
+                    break;
+                }
+            }
+            return siblings;
+        }
+
+        function focusMember(memberId) { showBranchTree(memberId); }
+
+        function showModal() { document.getElementById('legendModal').style.display = 'block'; }
+        function closeModal() { document.getElementById('legendModal').style.display = 'none'; }
+
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('legendModal')) document.getElementById('legendModal').style.display = 'none';
+            if (event.target === document.getElementById('memberDetailModal')) document.getElementById('memberDetailModal').style.display = 'none';
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', function(event) { if (event.key === 'Enter') searchMember(); });
+
+        document.addEventListener('DOMContentLoaded', function() { loadFamilyData(); initDrag(); });
+    </script>
+</body>
+</html>

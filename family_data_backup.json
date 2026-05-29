@@ -1,0 +1,297 @@
+{
+    "familyName": "罗氏",
+    "origin": "江西豫章",
+    "migrationYear": "明朝初年",
+    "currentGeneration": 26,
+    "members": [
+        {
+            "id": 1,
+            "name": "罗公",
+            "generation": 1,
+            "title": "始祖",
+            "spouse": null,
+            "children": [
+                2,
+                3
+            ]
+        },
+        {
+            "id": 2,
+            "name": "罗大公",
+            "generation": 2,
+            "title": null,
+            "spouse": "王氏",
+            "children": [
+                4,
+                5
+            ]
+        },
+        {
+            "id": 3,
+            "name": "罗二公",
+            "generation": 2,
+            "title": null,
+            "spouse": "李氏",
+            "children": [
+                6
+            ]
+        },
+        {
+            "id": 4,
+            "name": "罗仁公",
+            "generation": 3,
+            "title": null,
+            "spouse": "张氏",
+            "children": [
+                7,
+                8
+            ]
+        },
+        {
+            "id": 5,
+            "name": "罗智公",
+            "generation": 3,
+            "title": null,
+            "spouse": "刘氏",
+            "children": [
+                9
+            ]
+        },
+        {
+            "id": 6,
+            "name": "罗厚公",
+            "generation": 3,
+            "title": null,
+            "spouse": "赵氏",
+            "children": [
+                10,
+                11,
+                12
+            ]
+        },
+        {
+            "id": 7,
+            "name": "罗义公",
+            "generation": 4,
+            "title": null,
+            "spouse": "孙氏",
+            "children": [
+                13,
+                14
+            ]
+        },
+        {
+            "id": 8,
+            "name": "罗礼公",
+            "generation": 4,
+            "title": null,
+            "spouse": "周氏",
+            "children": [
+                15
+            ]
+        },
+        {
+            "id": 9,
+            "name": "罗信公",
+            "generation": 4,
+            "title": null,
+            "spouse": "吴氏",
+            "children": [
+                16
+            ]
+        },
+        {
+            "id": 10,
+            "name": "罗福公",
+            "generation": 4,
+            "title": null,
+            "spouse": "郑氏",
+            "children": [
+                17
+            ]
+        },
+        {
+            "id": 11,
+            "name": "罗禄公",
+            "generation": 4,
+            "title": null,
+            "spouse": "冯氏",
+            "children": [
+                18,
+                19
+            ]
+        },
+        {
+            "id": 12,
+            "name": "罗寿公",
+            "generation": 4,
+            "title": null,
+            "spouse": "陈氏",
+            "children": [
+                20
+            ]
+        },
+        {
+            "id": 13,
+            "name": "罗康公",
+            "generation": 5,
+            "title": null,
+            "spouse": "许氏",
+            "children": [
+                21,
+                22
+            ]
+        },
+        {
+            "id": 14,
+            "name": "罗宁公",
+            "generation": 5,
+            "title": null,
+            "spouse": "何氏",
+            "children": []
+        },
+        {
+            "id": 15,
+            "name": "罗泰公",
+            "generation": 5,
+            "title": null,
+            "spouse": "梁氏",
+            "children": [
+                23
+            ]
+        },
+        {
+            "id": 16,
+            "name": "罗平公",
+            "generation": 5,
+            "title": null,
+            "spouse": "谢氏",
+            "children": [
+                24
+            ]
+        },
+        {
+            "id": 17,
+            "name": "罗安公",
+            "generation": 5,
+            "title": null,
+            "spouse": "韩氏",
+            "children": [
+                25
+            ]
+        },
+        {
+            "id": 18,
+            "name": "罗顺公",
+            "generation": 5,
+            "title": null,
+            "spouse": "曹氏",
+            "children": []
+        },
+        {
+            "id": 19,
+            "name": "罗昌公",
+            "generation": 5,
+            "title": null,
+            "spouse": "邓氏",
+            "children": [
+                26,
+                27
+            ]
+        },
+        {
+            "id": 20,
+            "name": "罗兴公",
+            "generation": 5,
+            "title": null,
+            "spouse": "彭氏",
+            "children": []
+        },
+        {
+            "id": 21,
+            "name": "罗建国",
+            "generation": 6,
+            "title": "现任会长",
+            "spouse": "林氏",
+            "children": [
+                28
+            ]
+        },
+        {
+            "id": 22,
+            "name": "罗建华",
+            "generation": 6,
+            "title": null,
+            "spouse": "金氏",
+            "children": []
+        },
+        {
+            "id": 23,
+            "name": "罗志强",
+            "generation": 6,
+            "title": "副会长",
+            "spouse": "范氏",
+            "children": [
+                29
+            ]
+        },
+        {
+            "id": 24,
+            "name": "罗文斌",
+            "generation": 6,
+            "title": "秘书长",
+            "spouse": "方氏",
+            "children": []
+        },
+        {
+            "id": 25,
+            "name": "罗鹏飞",
+            "generation": 6,
+            "title": null,
+            "spouse": "袁氏",
+            "children": [
+                30
+            ]
+        },
+        {
+            "id": 26,
+            "name": "罗宏伟",
+            "generation": 6,
+            "title": null,
+            "spouse": "常氏",
+            "children": []
+        },
+        {
+            "id": 27,
+            "name": "罗卫东",
+            "generation": 6,
+            "title": null,
+            "spouse": "于氏",
+            "children": []
+        },
+        {
+            "id": 28,
+            "name": "罗小龙",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 29,
+            "name": "罗小虎",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 30,
+            "name": "罗小云",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        }
+    ]
+}

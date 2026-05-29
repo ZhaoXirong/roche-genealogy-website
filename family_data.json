@@ -1,0 +1,412 @@
+{
+    "familyName": "罗氏",
+    "origin": "江西豫章",
+    "migrationYear": "明朝初年",
+    "currentGeneration": 8,
+    "members": [
+        {
+            "id": 1,
+            "name": "通周",
+            "generation": 1,
+            "title": null,
+            "spouse": null,
+            "children": [
+                2,
+                3
+            ]
+        },
+        {
+            "id": 2,
+            "name": "清",
+            "generation": 2,
+            "title": null,
+            "spouse": null,
+            "children": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+            ]
+        },
+        {
+            "id": 3,
+            "name": "锦",
+            "generation": 2,
+            "title": null,
+            "spouse": null,
+            "children": [
+                12,
+                13,
+                14
+            ]
+        },
+        {
+            "id": 4,
+            "name": "元亨",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 5,
+            "name": "元吉",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 6,
+            "name": "元庆",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 7,
+            "name": "元泰",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 8,
+            "name": "元明",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 9,
+            "name": "元良",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 10,
+            "name": "元龙",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": [
+                15
+            ]
+        },
+        {
+            "id": 11,
+            "name": "元凤",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 12,
+            "name": "元利",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 13,
+            "name": "元祥",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 14,
+            "name": "元贞",
+            "generation": 3,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 15,
+            "name": "崇憲",
+            "generation": 4,
+            "title": null,
+            "spouse": null,
+            "children": [
+                16,
+                17,
+                18,
+                19
+            ]
+        },
+        {
+            "id": 16,
+            "name": "子济",
+            "generation": 5,
+            "title": null,
+            "spouse": null,
+            "children": [
+                20
+            ]
+        },
+        {
+            "id": 17,
+            "name": "子江",
+            "generation": 5,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 18,
+            "name": "子淮",
+            "generation": 5,
+            "title": null,
+            "spouse": null,
+            "children": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26
+            ]
+        },
+        {
+            "id": 19,
+            "name": "子河",
+            "generation": 5,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 20,
+            "name": "鹄",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": [
+                27,
+                28,
+                29
+            ]
+        },
+        {
+            "id": 21,
+            "name": "鳯",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 22,
+            "name": "鹏",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": [
+                30,
+                31,
+                32
+            ]
+        },
+        {
+            "id": 23,
+            "name": "鶓",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": [
+                33,
+                34
+            ]
+        },
+        {
+            "id": 24,
+            "name": "鹜",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": [
+                35
+            ]
+        },
+        {
+            "id": 25,
+            "name": "鷺",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": [
+                36
+            ]
+        },
+        {
+            "id": 26,
+            "name": "鸶",
+            "generation": 6,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 27,
+            "name": "衆芳",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 28,
+            "name": "世琮",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 29,
+            "name": "世璘",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 30,
+            "name": "世彦",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": [
+                37
+            ]
+        },
+        {
+            "id": 31,
+            "name": "世魁",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": [
+                38
+            ]
+        },
+        {
+            "id": 32,
+            "name": "世元",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": [
+                39
+            ]
+        },
+        {
+            "id": 33,
+            "name": "世儒",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": [
+                40
+            ]
+        },
+        {
+            "id": 34,
+            "name": "世祚",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 35,
+            "name": "世志",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": [
+                41
+            ]
+        },
+        {
+            "id": 36,
+            "name": "世哲",
+            "generation": 7,
+            "title": null,
+            "spouse": null,
+            "children": [
+                42,
+                43
+            ]
+        },
+        {
+            "id": 37,
+            "name": "花",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 38,
+            "name": "荟",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 39,
+            "name": "茂",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 40,
+            "name": "蘭",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 41,
+            "name": "葉",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 42,
+            "name": "荇",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        },
+        {
+            "id": 43,
+            "name": "芸",
+            "generation": 8,
+            "title": null,
+            "spouse": null,
+            "children": []
+        }
+    ]
+}
